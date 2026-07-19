@@ -1,0 +1,153 @@
+/* -------------------------------------------------------------
+ * JUGAADIX CUSTOM STYLESHEET (CSS Panel for CodePen)
+ * "Official kaam. Simple bana do."
+ * ------------------------------------------------------------- */
+
+/* Custom Animations & Interactions */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulseBorder {
+  0%, 100% { border-color: rgba(67, 97, 149, 0.2); }
+  50% { border-color: rgba(67, 97, 149, 0.6); }
+}
+
+.animate-slideup {
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fadein {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.pulse-border {
+  animation: pulseBorder 2s infinite ease-in-out;
+}
+
+/* Custom interactive card hover effects */
+.hover-lift {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.08), 0 4px 12px -5px rgba(0, 0, 0, 0.03);
+}
+
+/* Accordion expand/collapse smooth transitions */
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), padding 0.3s ease;
+}
+
+.accordion-active .accordion-content {
+  max-height: 1000px;
+}
+
+/* Progress bar tracking gradient */
+.progress-bar-fill {
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Glassmorphism accents */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+}
+
+/* Selection state for personalized question cards */
+.option-card {
+  border: 2px solid #e2e8f0;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.option-card.selected {
+  border-color: #436195;
+  background-color: #f0f4fa;
+  box-shadow: 0 4px 12px -2px rgba(67, 97, 149, 0.12);
+}
+
+/* Checkbox enhancements */
+.custom-checkbox {
+  position: relative;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid #cbd5e1;
+  border-radius: 0.375rem;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+.custom-checkbox:hover {
+  border-color: #436195;
+}
+.custom-checkbox.checked {
+  background-color: #436195;
+  border-color: #436195;
+}
+.custom-checkbox.checked::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Document Badge Status */
+.badge-optional {
+  background-color: #f1f5f9;
+  color: #475569;
+}
+.badge-required {
+  background-color: #fef2f2;
+  color: #dc2626;
+}
+.badge-conditional {
+  background-color: #fffbeb;
+  color: #b45309;
+}
+
+/* General Layout Constraints */
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #f8fafc;
+}
